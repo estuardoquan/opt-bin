@@ -6,6 +6,14 @@ ip_list() {
         | cut -d/ -f1
 }
 
+is_ip() {
+    if printf '%s\n' "$1" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$'; then
+        return 0
+    fi
+
+    return 1
+}
+
 usage() {
 
     printf "%s\n" \
